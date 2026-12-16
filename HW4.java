@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.PriorityQueue;
 import java.util.Properties;
 import java.util.Set;
 import java.util.TreeSet;
@@ -64,7 +65,7 @@ public class HW4 {
 			System.exit(HW4Constants.EXIT_DATA_FILE_FAILED);
 		}
 
-		Set<Boat> boats = new TreeSet<>();
+		TreeSet<Boat> boats = new TreeSet<>();
 		Set<Car> cars = new TreeSet<>();
 		Set<Scooter> scooters = new TreeSet<>();
 		System.out.println();
@@ -97,6 +98,40 @@ public class HW4 {
 		Set<Scooter> treeScooterEnergy = new TreeSet<Scooter>(new ScooterEnergy());
 		populate(vehicles, null, null, treeScooterEnergy);
 		printSet("Scooter TreeSet (descending by energy only)", treeScooterEnergy);
+
+		System.out.println();
+		System.out.println("Assignment 4 - In Class Part 2:");
+		priorityQueuePart2(boats);
+	}
+
+	// PriorityQueue built from the Boat TreeSet
+	private static void priorityQueuePart2(TreeSet<Boat> boats) {
+	// 4
+	PriorityQueue<Boat> boatQueue = new PriorityQueue<Boat>(boats);
+		System.out.println("PriorityQueue created from Boat TreeSet, size " + boatQueue.size());
+		// 5-6
+		Boat inQueue;
+		Boat notInQueue;
+		try {
+			inQueue = new Boat(HW4Constants.PQ_IN_BOAT_POWER, HW4Constants.PQ_IN_BOAT_LENGTH);
+			notInQueue = new Boat(HW4Constants.PQ_NOT_IN_BOAT_POWER, HW4Constants.PQ_NOT_IN_BOAT_LENGTH);
+		}
+		catch (BoatException e) {
+			System.err.println("Could not create Boat for contains() test: " + e.getMessage());
+			return;
+		}
+
+		// 7
+		System.out.println("boatQueue.contains(" + inQueue + ") " + boatQueue.contains(inQueue));
+		System.out.println("boatQueue.contains(" + notInQueue + ") " + boatQueue.contains(notInQueue));
+		// 8
+		System.out.println();
+		System.out.println("----- Polling PriorityQueue until empty -----");
+		while (!boatQueue.isEmpty()) {
+			Boat head = boatQueue.poll();
+			System.out.println("poll() -> " + head);
+		}
+		System.out.println("boatQueue.isEmpty() -> " + boatQueue.isEmpty());
 	}
 
 	// Loads the properties file and lists every property and value
@@ -138,7 +173,7 @@ public class HW4 {
 		}
 
 		// List again so the log file shows the properties too
-		System.out.println("===== Properties =====");
+		System.out.println("Properties");
 		props.list(System.out);
 		System.out.println();
 	}
@@ -262,7 +297,7 @@ public class HW4 {
 	// Prints a set's size and every element in iteration order
 	private static void printSet(String title, Set<? extends Vehicle> set) {
 		System.out.println();
-		System.out.println("----- " + title + ", size " + set.size() + " -----");
+		System.out.println(title + ", size " + set.size());
 		for (Vehicle v : set) {
 			System.out.println("  " + v);
 		}
